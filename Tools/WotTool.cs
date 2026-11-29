@@ -267,10 +267,6 @@ namespace TPToolkitLib.Tools
                     WriteCustomInfoDefinition(wotWriter, worldObjectType.CustomInfoDefinition);
                 }
             }
-            catch (TPException)
-            {
-                throw;
-            }
             catch (Exception ex)
             {
                 throw new TPException($"{Path.GetFileName(wotFilePath)}: {ex.Message}", ex);
