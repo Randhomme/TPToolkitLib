@@ -66,9 +66,9 @@ namespace TPToolkitLib.WorldObject.Definitions.CustomInfoFactories
         public ShipCustomInfoFactory(string type) : base(type)
         {
             ShipBarIconTexture = TPGameTool.HudEntries.FirstOrDefault();
-            DisplayableShipnameStringID = TPGameTool.TPGameHeaderStrings.FirstOrDefault().Strings.Keys.FirstOrDefault();
+            DisplayableShipnameStringID = TPGameTool.TPGameHeaderStrings.FirstOrDefault()?.Strings.Keys.FirstOrDefault() ?? string.Empty;
             ExplosionEffectName = TPGameTool.Effects.FirstOrDefault();
-            AvailableUniqueShipNameID00 = AvailableUniqueShipNameID01 = AvailableUniqueShipNameID02 = AvailableUniqueShipNameID03 = AvailableUniqueShipNameID04 = AvailableUniqueShipNameID05 = AvailableUniqueShipNameID06 = AvailableUniqueShipNameID07 = AvailableUniqueShipNameID08 = AvailableUniqueShipNameID09 = AvailableUniqueShipNameID10 = AvailableUniqueShipNameID11 = TPGameTool.TPGameHeaderStrings.FirstOrDefault().Strings.Keys.FirstOrDefault();
+            AvailableUniqueShipNameID00 = AvailableUniqueShipNameID01 = AvailableUniqueShipNameID02 = AvailableUniqueShipNameID03 = AvailableUniqueShipNameID04 = AvailableUniqueShipNameID05 = AvailableUniqueShipNameID06 = AvailableUniqueShipNameID07 = AvailableUniqueShipNameID08 = AvailableUniqueShipNameID09 = AvailableUniqueShipNameID10 = AvailableUniqueShipNameID11 = TPGameTool.TPGameHeaderStrings.FirstOrDefault()?.Strings.Keys.FirstOrDefault() ?? string.Empty;
             RepairEffectName = TPGameTool.Effects.FirstOrDefault();
         }
     }

@@ -76,7 +76,7 @@ namespace TPToolkitLib.WorldObject.Definitions.CustomInfoFactories
         {
             MuzzleFlashEffect = TPGameTool.Effects.FirstOrDefault();
             WeaponBarIconTexture = TPGameTool.HudEntries.FirstOrDefault();
-            GunNameStringID = TPGameTool.TPGameHeaderStrings.FirstOrDefault().Strings.Keys.FirstOrDefault();
+            GunNameStringID = TPGameTool.TPGameHeaderStrings.FirstOrDefault()?.Strings.Keys.FirstOrDefault() ?? string.Empty;
         }
 
         public void ResolveDependency()

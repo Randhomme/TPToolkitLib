@@ -31,7 +31,7 @@ namespace TPToolkitLib.WorldObject.Definitions.CustomInfoFactories
         public Species Species { get; set; }
         public CrewCustomInfoFactory(string type) : base(type)
         {
-            CrewNameStringID = TPGameTool.TPGameHeaderStrings.FirstOrDefault().Strings.Keys.FirstOrDefault();
+            CrewNameStringID = TPGameTool.TPGameHeaderStrings.FirstOrDefault()?.Strings.Keys.FirstOrDefault() ?? string.Empty;
             TalkingHeadTexture = TPGameTool.HudEntries.FirstOrDefault();
         }
     }
