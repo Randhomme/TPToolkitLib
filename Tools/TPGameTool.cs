@@ -60,6 +60,9 @@ namespace TPToolkitLib.Tools
             meshes.Clear();
             renderEffects.Clear();
             hudEntries.Clear();
+            soundDialogues.Clear();
+            soundEffects.Clear();
+            soundMusics.Clear();
             for (int i = 0; i < tpGameHeaderStrings.Count; i++)
                 tpGameHeaderStrings[i].Strings.Clear();
             tpGameHeaderStrings.Clear();
