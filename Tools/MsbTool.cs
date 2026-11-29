@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.IO;
 using System.Text;
 using TPToolkitLib.Enums;
@@ -213,77 +214,85 @@ namespace TPToolkitLib.Tools
 
         private static void WriteMsbSceneToMsb(MsbScene msbScene, string msbFilePath)
         {
-            using(var msbWriter = new BinaryWriter(File.Open(msbFilePath, FileMode.Create)))
+            try
             {
-                msbWriter.Write(0);
-                msbWriter.Write(0);
-                msbWriter.Write(0);
-
-                // Mesh scene name
-                msbWriter.Write(1);
-                msbWriter.Write(msbScene.Name.Length);
-                msbWriter.Write(Encoding.Default.GetBytes(msbScene.Name));
-
-                // Root element id
-                msbWriter.Write(2);
-                msbWriter.Write(GetIdFromElement(msbScene.RootMsbElement, msbScene));
-
-                // Nodes - Size
-                msbWriter.Write(3);
-                msbWriter.Write(msbScene.MsbNodes.Count);
-
-                // Nodes - Element
-                for (int i = 0; i < msbScene.MsbNodes.Count; i++)
+                Validator.ValidateObject(msbScene, new(msbScene), true);
+                using (var msbWriter = new BinaryWriter(File.Open(msbFilePath, FileMode.Create)))
                 {
-                    var msbNode = msbScene.MsbNodes[i];
-                    WriteMsbNodeToMsb(msbNode, msbScene, i, msbWriter);
+                    msbWriter.Write(0);
+                    msbWriter.Write(0);
+                    msbWriter.Write(0);
+
+                    // Mesh scene name
+                    msbWriter.Write(1);
+                    msbWriter.Write(msbScene.Name.Length);
+                    msbWriter.Write(Encoding.Default.GetBytes(msbScene.Name));
+
+                    // Root element id
+                    msbWriter.Write(2);
+                    msbWriter.Write(GetIdFromElement(msbScene.RootMsbElement, msbScene));
+
+                    // Nodes - Size
+                    msbWriter.Write(3);
+                    msbWriter.Write(msbScene.MsbNodes.Count);
+
+                    // Nodes - Element
+                    for (int i = 0; i < msbScene.MsbNodes.Count; i++)
+                    {
+                        var msbNode = msbScene.MsbNodes[i];
+                        WriteMsbNodeToMsb(msbNode, msbScene, i, msbWriter);
+                    }
+
+                    var elementId = msbScene.MsbNodes.Count;
+
+                    // Meshes - Size
+                    msbWriter.Write(13);
+                    msbWriter.Write(msbScene.MsbMeshes.Count);
+
+                    // Meshes - Element
+                    for (int i = 0; i < msbScene.MsbMeshes.Count; i++)
+                    {
+                        var msbMesh = msbScene.MsbMeshes[i];
+                        WriteMsbMeshToMsb(msbMesh, msbScene, i + elementId, msbWriter);
+                    }
+
+                    elementId += msbScene.MsbMeshes.Count;
+
+                    // Bones - Size
+                    msbWriter.Write(15);
+                    msbWriter.Write(msbScene.MsbBones.Count);
+
+                    // Bones - Element
+                    for (int i = 0; i < msbScene.MsbBones.Count; i++)
+                    {
+                        var msbBone = msbScene.MsbBones[i];
+                        WriteMsbBoneToMsb(msbBone, msbScene, i + elementId, msbWriter);
+                    }
+
+                    // Animations - Size
+                    msbWriter.Write(19);
+                    msbWriter.Write(msbScene.MsbAnimations.Count);
+
+                    // Animations - Element
+                    for (int i = 0; i < msbScene.MsbAnimations.Count; i++)
+                    {
+                        var msbAnimation = msbScene.MsbAnimations[i];
+                        WriteMsbAnimationToMsb(msbAnimation, msbScene, msbWriter);
+                    }
+
+                    var pos = msbWriter.BaseStream.Position;
+                    msbWriter.BaseStream.Seek(0, SeekOrigin.Begin);
+                    msbWriter.Write(pos);
+                    msbWriter.Write((int)pos - 12);
+                    msbWriter.BaseStream.Seek(0, SeekOrigin.End);
+
+                    // Ending strings
+                    WriteEndingStringsToMsb(msbWriter);
                 }
-
-                var elementId = msbScene.MsbNodes.Count;
-
-                // Meshes - Size
-                msbWriter.Write(13);
-                msbWriter.Write(msbScene.MsbMeshes.Count);
-
-                // Meshes - Element
-                for (int i = 0; i < msbScene.MsbMeshes.Count; i++)
-                {
-                    var msbMesh = msbScene.MsbMeshes[i];
-                    WriteMsbMeshToMsb(msbMesh, msbScene, i + elementId, msbWriter);
-                }
-
-                elementId += msbScene.MsbMeshes.Count;
-
-                // Bones - Size
-                msbWriter.Write(15);
-                msbWriter.Write(msbScene.MsbBones.Count);
-
-                // Bones - Element
-                for (int i = 0; i < msbScene.MsbBones.Count; i++)
-                {
-                    var msbBone = msbScene.MsbBones[i];
-                    WriteMsbBoneToMsb(msbBone, msbScene, i + elementId, msbWriter);
-                }
-
-                // Animations - Size
-                msbWriter.Write(19);
-                msbWriter.Write(msbScene.MsbAnimations.Count);
-
-                // Animations - Element
-                for (int i = 0; i < msbScene.MsbAnimations.Count; i++)
-                {
-                    var msbAnimation = msbScene.MsbAnimations[i];
-                    WriteMsbAnimationToMsb(msbAnimation, msbScene, msbWriter);
-                }
-
-                var pos = msbWriter.BaseStream.Position;
-                msbWriter.BaseStream.Seek(0, SeekOrigin.Begin);
-                msbWriter.Write(pos);
-                msbWriter.Write((int)pos - 12);
-                msbWriter.BaseStream.Seek(0, SeekOrigin.End);
-
-                // Ending strings
-                WriteEndingStringsToMsb(msbWriter);
+            }
+            catch (Exception ex)
+            {
+                throw new TPException($"{Path.GetFileName(msbFilePath)}: {ex.Message}", ex);
             }
         }
 
