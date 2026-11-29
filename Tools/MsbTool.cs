@@ -293,8 +293,6 @@ namespace TPToolkitLib.Tools
 
         private static MsbNode ReadNodeFromMsb(BinaryReader msbReader, IList<int> ids, IList<int> parentIds)
         {
-            var msbNode = new MsbNode();
-
             msbReader.BaseStream.Seek(8, SeekOrigin.Current); // 04 00 00 00 + node length
 
             // Id
@@ -311,7 +309,8 @@ namespace TPToolkitLib.Tools
             // Name
             msbReader.BaseStream.Seek(4, SeekOrigin.Current); // 01 00 00 00
             int nodeNameLength = msbReader.ReadInt32();
-            msbNode.Name = new string(msbReader.ReadChars(nodeNameLength));
+
+            var msbNode = new MsbNode(new string(msbReader.ReadChars(nodeNameLength)));
 
             // Pivot position
             msbReader.BaseStream.Seek(4, SeekOrigin.Current); // 07 00 00 00
@@ -372,8 +371,6 @@ namespace TPToolkitLib.Tools
 
         private static MsbMesh ReadMeshFromMsb(BinaryReader msbReader, IList<int> ids, IList<int> parentIds)
         {
-            var msbMesh = new MsbMesh();
-
             msbReader.BaseStream.Seek(8, SeekOrigin.Current); // 0E 00 00 00 + mesh length
 
             // Id
@@ -390,7 +387,8 @@ namespace TPToolkitLib.Tools
             // Name
             msbReader.BaseStream.Seek(4, SeekOrigin.Current); // 01 00 00 00
             int meshNameLength = msbReader.ReadInt32();
-            msbMesh.Name = new string(msbReader.ReadChars(meshNameLength));
+
+            var msbMesh = new MsbMesh(new string(msbReader.ReadChars(meshNameLength)));
 
             // Pivot position
             msbReader.BaseStream.Seek(4, SeekOrigin.Current); // 07 00 00 00
@@ -451,8 +449,6 @@ namespace TPToolkitLib.Tools
 
         private static MsbBone ReadBoneFromMsb(BinaryReader msbReader, IList<int> ids, IList<int> parentIds)
         {
-            var msbBone = new MsbBone();
-
             msbReader.BaseStream.Seek(8, SeekOrigin.Current); // 10 00 00 00 + bone length
 
             // Id
@@ -469,7 +465,8 @@ namespace TPToolkitLib.Tools
             // Name
             msbReader.BaseStream.Seek(4, SeekOrigin.Current); // 01 00 00 00
             int boneNameLength = msbReader.ReadInt32();
-            msbBone.Name = new string(msbReader.ReadChars(boneNameLength));
+
+            var msbBone = new MsbBone(new string(msbReader.ReadChars(boneNameLength)));
 
             // Pivot position
             msbReader.BaseStream.Seek(4, SeekOrigin.Current); // 07 00 00 00
@@ -539,14 +536,13 @@ namespace TPToolkitLib.Tools
 
         private static MsbAnimation ReadAnimationFromMsb(BinaryReader msbReader, IList<int> nodeMotionIds)
         {
-            var msbAnimation = new MsbAnimation();
-
             msbReader.BaseStream.Seek(8, SeekOrigin.Current); // 14 00 00 00 + animation length
 
             // Name
             msbReader.BaseStream.Seek(4, SeekOrigin.Current); // 01 00 00 00
             int animationNameLength = msbReader.ReadInt32();
-            msbAnimation.Name = new string(msbReader.ReadChars(animationNameLength));
+
+            var msbAnimation = new MsbAnimation(new string(msbReader.ReadChars(animationNameLength)));
 
             // Duration
             msbReader.BaseStream.Seek(4, SeekOrigin.Current); // 15 00 00 00

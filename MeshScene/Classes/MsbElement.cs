@@ -10,5 +10,8 @@ namespace TPToolkitLib.MeshScene.Classes
         public Vector3 Position { get; set; }
         public Vector3 Rotation { get; set; } // yaw, pitch, roll (in radian)
         public IList<MsbAttribute> MsbAttributes { get; } = [];
+        public MsbElement(string name) : base(name)
+        {
+        }
     }
 }

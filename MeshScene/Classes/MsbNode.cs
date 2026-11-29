@@ -2,5 +2,8 @@
 {
     public class MsbNode : MsbElement
     {
+        public MsbNode(string name) : base(name)
+        {
+        }
     }
 }

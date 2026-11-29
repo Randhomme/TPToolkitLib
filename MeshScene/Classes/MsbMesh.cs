@@ -2,5 +2,8 @@
 {
     public class MsbMesh : MsbElement
     {
+        public MsbMesh(string name) : base(name)
+        {
+        }
     }
 }

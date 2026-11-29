@@ -6,5 +6,8 @@ namespace TPToolkitLib.MeshScene.Classes
     {
         public float Duration { get; set; }
         public IList<MsbMotion> MsbMotions { get; } = [];
+        public MsbAnimation(string name) : base(name)
+        {
+        }
     }
 }

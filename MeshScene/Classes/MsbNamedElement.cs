@@ -1,8 +1,16 @@
-﻿namespace TPToolkitLib.MeshScene.Classes
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace TPToolkitLib.MeshScene.Classes
 {
     public class MsbNamedElement
     {
-        public string Name { get; set; } = string.Empty;
+        [Required(AllowEmptyStrings = false, ErrorMessage = "The Name is required, and cannot be an empty string.")]
+        public string Name { get; set; }
+
+        public MsbNamedElement(string name)
+        {
+            Name = name;
+        }
 
         public override string ToString()
         {
