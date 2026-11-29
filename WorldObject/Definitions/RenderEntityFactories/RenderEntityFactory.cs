@@ -18,17 +18,22 @@ namespace TPToolkitLib.WorldObject.Definitions.RenderEntityFactories
         public float RotationSpeed { get; set; }
         [Required(AllowEmptyStrings = false, ErrorMessage = "The MeshSceneName is required, and cannot be an empty string.")]
         public string MeshSceneName { get; set; }
-        public MsbScene? MeshScene
+        public MsbScene MeshScene
         {
             get;
             set
             {
                 if (field == value) return;
-                field = value;
                 if (value != null)
+                {
+                    field = value;
                     MeshSceneName = value.Name;
+                }
                 else
-                    MeshSceneName = string.Empty;
+                {
+                    field = MsbScene.None;
+                    MeshSceneName = MsbScene.None.Name;
+                }
             }
         }
         [Required(AllowEmptyStrings = false, ErrorMessage = "The RenderEffectName is required, and cannot be an empty string.")]
@@ -36,6 +41,7 @@ namespace TPToolkitLib.WorldObject.Definitions.RenderEntityFactories
         public RenderEntityFactory(string type) : base(type)
         {
             MeshSceneName = MsbScene.None.Name;
+            MeshScene = MsbScene.None;
             RenderEffectName = TPGameTool.RenderEffects.FirstOrDefault();
         }
 
