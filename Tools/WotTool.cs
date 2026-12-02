@@ -766,20 +766,20 @@ namespace TPToolkitLib.Tools
                         {
                             var xyzStr = destructFxParts[3].Trim('(', ')', ' ');
                             var xyzParts = xyzStr.Split([' '], StringSplitOptions.RemoveEmptyEntries);
-                            if (xyzParts.Length != 3)
-                                throw new TPException($"The destructFx value '{destructFxStr}' in the DamageSection attribute of MeshAttribute '{meshAttribute.MeshName}' is invalid.");
-                            if (float.TryParse(xyzParts[0], out var x))
+                            //if (xyzParts.Length != 3)
+                            //    throw new TPException($"The destructFx value '{destructFxStr}' in the DamageSection attribute of MeshAttribute '{meshAttribute.MeshName}' is invalid.");
+                            if (xyzParts.Length > 0 && float.TryParse(xyzParts[0], out var x))
                                 destructFx.X = x;
-                            else
-                                throw new TPException($"The destructFx value '{destructFxStr}' in the DamageSection attribute of MeshAttribute '{meshAttribute.MeshName}' is invalid.");
-                            if (float.TryParse(xyzParts[1], out var y))
+                            //else
+                            //    throw new TPException($"The destructFx value '{destructFxStr}' in the DamageSection attribute of MeshAttribute '{meshAttribute.MeshName}' is invalid.");
+                            if (xyzParts.Length > 1 && float.TryParse(xyzParts[1], out var y))
                                 destructFx.Y = y;
-                            else
-                                throw new TPException($"The destructFx value '{destructFxStr}' in the DamageSection attribute of MeshAttribute '{meshAttribute.MeshName}' is invalid.");
-                            if (float.TryParse(xyzParts[2], out var z))
+                            //else
+                            //    throw new TPException($"The destructFx value '{destructFxStr}' in the DamageSection attribute of MeshAttribute '{meshAttribute.MeshName}' is invalid.");
+                            if (xyzParts.Length > 2 && float.TryParse(xyzParts[2], out var z))
                                 destructFx.Z = z;
-                            else
-                                throw new TPException($"The destructFx value '{destructFxStr}' in the DamageSection attribute of MeshAttribute '{meshAttribute.MeshName}' is invalid.");
+                            //else
+                            //    throw new TPException($"The destructFx value '{destructFxStr}' in the DamageSection attribute of MeshAttribute '{meshAttribute.MeshName}' is invalid.");
                         }
                         damageSection.DestructFxs.Add(destructFx);
                         break;
