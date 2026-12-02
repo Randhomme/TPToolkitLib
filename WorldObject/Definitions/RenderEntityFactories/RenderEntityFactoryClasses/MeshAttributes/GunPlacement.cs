@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using TPToolkitLib.Interfaces;
 using TPToolkitLib.Tools;
+using TPToolkitLib.WorldObject.Definitions.CustomInfoFactories;
 using TPToolkitLib.WorldObject.Enums;
 
 namespace TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntityFactoryClasses.MeshAttributes
@@ -29,7 +30,7 @@ namespace TPToolkitLib.WorldObject.Definitions.RenderEntityFactories.RenderEntit
 
         public GunPlacement()
         {
-            Gun = TPGameTool.WorldObjects.FirstOrDefault();
+            Gun = TPGameTool.WorldObjects.FirstOrDefault((wot) => wot.CustomInfoDefinition is GunCustomInfoFactory);
             GunName = Gun?.Type ?? string.Empty;
         }
 
