@@ -163,32 +163,8 @@ namespace TPToolkitLib.Tools
 
         private static void LoadStrings(string gameStringsEnglish, string gameHeaderFilesDirectory)
         {
-            var gameStrings = LoadBaseStrings(gameStringsEnglish);
+            var gameStrings = StringsTool.LoadBaseStrings(gameStringsEnglish);
             LoadGameHeaderFiles(gameHeaderFilesDirectory, gameStrings);
-        }
-
-        private static Dictionary<string, string> LoadBaseStrings(string gameStringsEnglish)
-        {
-            var gameStrings = new Dictionary<string, string>();
-            if (File.Exists(gameStringsEnglish))
-            {
-                using (var reader = new StreamReader(File.OpenRead(gameStringsEnglish), Encoding.GetEncoding("Windows-1252")))
-                {
-                    string key, value;
-                    while ((key = reader.ReadLine()) != null)
-                    {
-                        if (string.IsNullOrEmpty(key) || key.StartsWith("\"") || key.EndsWith("\"") || key.StartsWith("//"))
-                            continue;
-                        if ((value = reader.ReadLine()) != null && (value = value.Trim('"')) != null)
-                            gameStrings[key] = value;
-                        else
-                            gameStrings[key] = key;
-                    }
-                }
-            }
-            else
-                throw new FileNotFoundException($"Game strings file '{gameStringsEnglish}' does not exist.");
-            return gameStrings;
         }
 
         private static void LoadGameHeaderFiles(string directory, Dictionary<string, string> gameStrings)
@@ -197,24 +173,7 @@ namespace TPToolkitLib.Tools
             for (int i = 0; i < files.Length; i++)
             {
                 var file = files[i];
-                var tpghs = new TPGameHeaderStrings() { GameHeaderFile = Path.GetFileName(file) };
-                using (var reader = new StreamReader(File.OpenRead(file)))
-                {
-                    while (!reader.EndOfStream)
-                    {
-                        var line = reader.ReadLine();
-                        if (line.StartsWith("#define"))
-                        {
-                            var key = line.Substring(8).Split(' ')[0]; // 8 is the length of "#define "
-                            if (gameStrings.TryGetValue(key, out var valueString))
-                            {
-                                tpghs.Strings[key] = valueString;
-                            }
-                        }
-                    }
-                    
-                }
-                tpGameHeaderStrings.Add(tpghs);
+                tpGameHeaderStrings.Add(StringsTool.GetTPGameHeaderStringsFromHeaderFile(gameStrings, file));
             }
         }
 
