@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using TPToolkitLib.TPSettings;
+using TPToolkitLib.Strings;
 
 namespace TPToolkitLib.Tools
 {
@@ -12,9 +12,9 @@ namespace TPToolkitLib.Tools
             return LoadBaseStrings_Private(gameStringsEnglish);
         }
 
-        public static IList<TPGameHeaderStrings> LoadGameHeaderFiles(string directory, Dictionary<string, string> gameStrings)
+        public static IList<GameHeaderStrings> LoadGameHeaderFiles(string directory, Dictionary<string, string> gameStrings)
         {
-            IList<TPGameHeaderStrings> list = [];
+            IList<GameHeaderStrings> list = [];
             var files = Directory.GetFiles(directory, "*.h");
             for (int i = 0; i < files.Length; i++)
             {
@@ -48,9 +48,9 @@ namespace TPToolkitLib.Tools
             return gameStrings;
         }
 
-        internal static TPGameHeaderStrings GetTPGameHeaderStringsFromHeaderFile(Dictionary<string, string> gameStrings, string file)
+        internal static GameHeaderStrings GetTPGameHeaderStringsFromHeaderFile(Dictionary<string, string> gameStrings, string file)
         {
-            var tpghs = new TPGameHeaderStrings() { GameHeaderFile = Path.GetFileName(file) };
+            var tpghs = new GameHeaderStrings() { GameHeaderFile = Path.GetFileName(file) };
             using (var reader = new StreamReader(File.OpenRead(file)))
             {
                 while (!reader.EndOfStream)

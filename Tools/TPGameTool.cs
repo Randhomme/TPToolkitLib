@@ -2,6 +2,7 @@
 using System.IO;
 using System.Text;
 using TPToolkitLib.MeshScene.Classes;
+using TPToolkitLib.Strings;
 using TPToolkitLib.TPSettings;
 using TPToolkitLib.WorldObject;
 
@@ -17,7 +18,7 @@ namespace TPToolkitLib.Tools
         private static readonly List<string> soundEffects = [];
         private static readonly List<string> soundMusics = [];
         private static readonly List<string> renderEffects = [];
-        private static readonly List<TPGameHeaderStrings> tpGameHeaderStrings = [];
+        private static readonly List<GameHeaderStrings> tpGameHeaderStrings = [];
         private static readonly List<WorldObjectType> worldObjects = [];
         internal static TPAppSettings TPAppSettings { get; } = new();
         public static IReadOnlyList<string> Effects { get => effects; }
@@ -28,7 +29,7 @@ namespace TPToolkitLib.Tools
         public static IReadOnlyList<string> SoundDialogues { get => soundDialogues; }
         public static IReadOnlyList<string> SoundEffects { get => soundEffects; }
         public static IReadOnlyList<string> SoundMusics { get => soundMusics; }
-        public static IReadOnlyList<TPGameHeaderStrings> TPGameHeaderStrings { get => tpGameHeaderStrings; }
+        public static IReadOnlyList<GameHeaderStrings> TPGameHeaderStrings { get => tpGameHeaderStrings; }
         public static IReadOnlyList<WorldObjectType> WorldObjects { get => worldObjects; }
 
         public static void LoadTPGameFolder(string tpGameDirectory, bool ignoreFormatError = false)
