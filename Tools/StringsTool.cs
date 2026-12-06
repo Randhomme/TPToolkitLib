@@ -19,7 +19,7 @@ namespace TPToolkitLib.Tools
             for (int i = 0; i < files.Length; i++)
             {
                 var file = files[i];
-                list.Add(GetTPGameHeaderStringsFromHeaderFile(gameStrings, file));
+                list.Add(GetTPGameHeaderStringsFromHeaderFile(gameStrings, file, true));
             }
             return list;
         }
@@ -48,7 +48,7 @@ namespace TPToolkitLib.Tools
             return gameStrings;
         }
 
-        internal static GameHeaderStrings GetTPGameHeaderStringsFromHeaderFile(Dictionary<string, string> gameStrings, string file)
+        internal static GameHeaderStrings GetTPGameHeaderStringsFromHeaderFile(Dictionary<string, string> gameStrings, string file, bool includeUntranslatedStrings = false)
         {
             var tpghs = new GameHeaderStrings() { GameHeaderFile = Path.GetFileName(file) };
             using (var reader = new StreamReader(File.OpenRead(file)))
@@ -63,6 +63,8 @@ namespace TPToolkitLib.Tools
                         {
                             tpghs.Strings[key] = valueString;
                         }
+                        else if (includeUntranslatedStrings)
+                            tpghs.Strings[key] = null;
                     }
                 }
 
