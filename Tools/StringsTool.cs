@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using TPToolkitLib.Strings;
+using TPToolkitLib.Utils;
 
 namespace TPToolkitLib.Tools
 {
@@ -84,9 +86,10 @@ namespace TPToolkitLib.Tools
 
         private static void WriteTranslationTxtFile(IEnumerable<GameHeaderStrings> gameHeaderStrings, string translationTxtFilePath)
         {
+            var ordered = gameHeaderStrings.OrderBy((ghs) => ghs.GameHeaderFileName, new CustomComparer<string>(NaturalStringComparer.CompareNatural));
             using (var writer = new StreamWriter(File.Open(translationTxtFilePath, FileMode.Create)))
             {
-                foreach (var item in gameHeaderStrings)
+                foreach (var item in ordered)
                 {
                     writer.WriteLine($"// Section: {item.GameHeaderFileName}");
                     writer.WriteLine();
@@ -98,23 +101,27 @@ namespace TPToolkitLib.Tools
                             writer.WriteLine($"\"{kvp.Value}\"");
                         }
                     }
+					writer.WriteLine();
+					writer.WriteLine();
                 }
             }
         }
 
-        private static void WriteGameHeaderFiles(IEnumerable<GameHeaderStrings> gameHeaderStrings, string gameHeaderFilesFolder)
+        private static void WriteGameHeaderFiles(IEnumerable<GameHeaderStrings> gameHeaderStrings, string gameHeaderFilesDirectory)
         {
-            int keyCount = 0;
-            DeleteGameHeaderFiles(gameHeaderFilesFolder);
-            foreach (var item in gameHeaderStrings)
+            var ordered = gameHeaderStrings.OrderBy((ghs) => ghs.GameHeaderFileName, new CustomComparer<string>(NaturalStringComparer.CompareNatural));
+            int keyCount = 48000;
+            DeleteGameHeaderFiles(gameHeaderFilesDirectory);
+            foreach (var item in ordered)
             {
-                using (var writer = new StreamWriter(File.Open($"{item.GameHeaderFileName}.h", FileMode.Create)))
+                var nextKeyCount = keyCount + ((item.Strings.Count - 1) / 100 + 1) * 100;
+                using (var writer = new StreamWriter(File.Open(Path.Combine(gameHeaderFilesDirectory, $"{item.GameHeaderFileName}.h"), FileMode.Create)))
                 {
                     foreach (var kvp in item.Strings)
                     {
                         var spaceCount = 65 - kvp.Key.Length;
-                        if (spaceCount < 1)
-                            spaceCount = 1;
+                        if (spaceCount < 4)
+                            spaceCount = 4;
                         writer.Write($"#define {kvp.Key}");
                         for (int i = 0; i < spaceCount; i++)
                         {
@@ -123,6 +130,7 @@ namespace TPToolkitLib.Tools
                         writer.WriteLine(keyCount++);
                     }
                 }
+                keyCount = nextKeyCount;
             }
         }
 
