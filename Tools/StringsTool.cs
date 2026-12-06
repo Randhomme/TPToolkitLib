@@ -50,7 +50,7 @@ namespace TPToolkitLib.Tools
 
         internal static GameHeaderStrings GetTPGameHeaderStringsFromHeaderFile(Dictionary<string, string> gameStrings, string file, bool includeUntranslatedStrings = false)
         {
-            var tpghs = new GameHeaderStrings() { GameHeaderFile = Path.GetFileName(file) };
+            var tpghs = new GameHeaderStrings() { GameHeaderFileName = Path.GetFileNameWithoutExtension(file) };
             using (var reader = new StreamReader(File.OpenRead(file)))
             {
                 while (!reader.EndOfStream)
