@@ -8,7 +8,7 @@ namespace TPToolkitLib.Strings
     public class GameHeaderStrings
     {
         public string GameHeaderFile { get; set; } = string.Empty;
-        public Dictionary<string, string> Strings { get; } = [];
+        public Dictionary<string, string?> Strings { get; } = []; // Key is the real string, Value is the translated string. Value is null when the Key not translated.
         public override string ToString() => GameHeaderFile;
     }
 }
