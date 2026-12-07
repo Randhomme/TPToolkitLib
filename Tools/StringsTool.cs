@@ -87,7 +87,7 @@ namespace TPToolkitLib.Tools
         private static void WriteTranslationTxtFile(IEnumerable<GameHeaderStrings> gameHeaderStrings, string translationTxtFilePath)
         {
             var ordered = gameHeaderStrings.OrderBy((ghs) => ghs.GameHeaderFileName, new CustomComparer<string>(NaturalStringComparer.CompareNatural));
-            using (var writer = new StreamWriter(File.Open(translationTxtFilePath, FileMode.Create)))
+            using (var writer = new StreamWriter(File.Open(translationTxtFilePath, FileMode.Create), Encoding.GetEncoding("Windows-1252")))
             {
                 foreach (var item in ordered)
                 {
