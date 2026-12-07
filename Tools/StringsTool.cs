@@ -91,7 +91,10 @@ namespace TPToolkitLib.Tools
             {
                 foreach (var item in ordered)
                 {
-                    writer.WriteLine($"// Section: {item.GameHeaderFileName}");
+                    if (item.GameHeaderFileName.EndsWith("_GameStrings"))
+                        writer.WriteLine($"// Section: {item.GameHeaderFileName.Substring(0, item.GameHeaderFileName.Length - 12)}");
+                    else
+                        writer.WriteLine($"// Section: {item.GameHeaderFileName}");
                     writer.WriteLine();
                     foreach (var kvp in item.Strings)
                     {
