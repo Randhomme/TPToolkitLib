@@ -4820,10 +4820,11 @@ namespace TPToolkitLib.Tools
         {
             var ordered = gameHeaderStrings.OrderBy((ghs) => ghs.GameHeaderFileName, new CustomComparer<string>(NaturalStringComparer.CompareNatural)).GroupBy((ghs) => ghs.GameHeaderFileName);
             int keyCount = 56032;
-            DeleteGameHeaderFiles(gameHeaderFilesDirectory);
+            ICollection<string> usedFiles = [];
             foreach (var item in ordered)
             {
-                using (var writer = new StreamWriter(File.Open(Path.Combine(gameHeaderFilesDirectory, $"{item.Key}.h"), FileMode.Create)))
+                var fileName = Path.Combine(gameHeaderFilesDirectory, $"{item.Key}.h");
+                using (var writer = new StreamWriter(File.Open(fileName, FileMode.Create)))
                 {
                     foreach (var ghs in item)
                     {
@@ -4846,16 +4847,21 @@ namespace TPToolkitLib.Tools
                             }
                         }
                     }
+                    usedFiles.Add(fileName);
                 }
             }
+            DeleteGameHeaderFiles(gameHeaderFilesDirectory, usedFiles);
         }
 
-        private static void DeleteGameHeaderFiles(string gameHeaderFilesFolder)
+        private static void DeleteGameHeaderFiles(string gameHeaderFilesFolder, ICollection<string> usedFiles)
         {
             foreach (var file in Directory.GetFiles(gameHeaderFilesFolder, "*.h"))
             {
-                File.SetAttributes(file, FileAttributes.Normal);
-                File.Delete(file);
+                if (!usedFiles.Contains(file))
+                {
+                    File.SetAttributes(file, FileAttributes.Normal);
+                    File.Delete(file);
+                }
             }
         }
     }
