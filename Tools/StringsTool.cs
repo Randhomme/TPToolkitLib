@@ -4749,7 +4749,7 @@ namespace TPToolkitLib.Tools
                     var line = reader.ReadLine();
                     if (line.StartsWith("#define"))
                     {
-                        var key = line.Substring(8).Split(' ')[0]; // 8 is the length of "#define "
+                        var key = line.Substring(8).Split(' ', '\t')[0]; // 8 is the length of "#define "
                         if (gameStrings.TryGetValue(key, out var valueString))
                         {
                             tpghs.Strings[key] = valueString;
