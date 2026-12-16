@@ -5,6 +5,7 @@ using System.IO;
 using System.Text;
 using TPToolkitLib.Enums;
 using TPToolkitLib.Exceptions;
+using TPToolkitLib.Mesh.Classes;
 using TPToolkitLib.MeshScene.Classes;
 using TPToolkitLib.MeshScene.Enums;
 
@@ -71,6 +72,11 @@ namespace TPToolkitLib.Tools
             {
                 msbScene1.MsbAnimations.Add(msbScene2.MsbAnimations[i]);
             }
+        }
+
+        public static MdbMesh LoadMdbMeshFromMsbMesh(MsbMesh msbMesh)
+        {
+            return MdbTool.MeshFromMdb(Path.Combine(TPGameTool.TPAppSettings.MeshesDirectory, $"{msbMesh.Name}.mdb"), false);
         }
 
         #endregion
