@@ -1348,7 +1348,7 @@ namespace TPToolkitLib.Tools
             mdbWriter.Write(Encoding.Default.GetBytes("P2"));
         }
 
-        private static Vector3 ToDirection(float yaw, float pitch)
+        public static Vector3 ToDirection(float yaw, float pitch)
         {
             return new Vector3((float)(-Math.Sin(yaw) * Math.Cos(pitch)), (float)Math.Sin(pitch), (float)(-Math.Cos(yaw) * Math.Cos(pitch)));
         }
