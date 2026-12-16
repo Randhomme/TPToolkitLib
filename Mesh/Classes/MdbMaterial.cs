@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using TPToolkitLib.Tools;
 
 namespace TPToolkitLib.Mesh.Classes
 {
@@ -28,6 +29,11 @@ namespace TPToolkitLib.Mesh.Classes
         {
             var separator = new char[] { ' ', ';', ',', '+', '\r', '\t', '\n' };
             return Path.GetFileNameWithoutExtension(string.Join("_", textureName.Split(separator)));
+        }
+
+        public string GetFullTexturePath()
+        {
+            return Path.Combine(TPGameTool.TPAppSettings.MeshTexturesDirectory, Path.ChangeExtension(TextureName, "dds"));
         }
 
         public override string ToString()
