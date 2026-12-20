@@ -943,11 +943,11 @@ namespace TPToolkitLib.Tools
                     var n2 = ToDirection(v2.NX, v2.NY);
                     var glbPrim = glbMesh.UsePrimitive(glbMaterials[mdbTriangle.TextureIndex]);
                     var p0 = new VertexBuilder<VertexPositionNormal, VertexColor1Texture1, VertexEmpty>
-                        (new(pos0, n0), new VertexColor1Texture1(new(v0.R / 255f, v0.G / 255f, v0.B / 255f, v0.A / 255f), new(v0.U, -v0.V)));
+                        (new(pos0, n0), new VertexColor1Texture1(new(v0.R / 255f, v0.G / 255f, v0.B / 255f, v0.A / 255f), new(v0.U, v0.V)));
                     var p1 = new VertexBuilder<VertexPositionNormal, VertexColor1Texture1, VertexEmpty>
-                        (new(pos1, n1), new VertexColor1Texture1(new(v1.R / 255f, v1.G / 255f, v1.B / 255f, v1.A / 255f), new(v1.U, -v1.V)));
+                        (new(pos1, n1), new VertexColor1Texture1(new(v1.R / 255f, v1.G / 255f, v1.B / 255f, v1.A / 255f), new(v1.U, v1.V)));
                     var p2 = new VertexBuilder<VertexPositionNormal, VertexColor1Texture1, VertexEmpty>
-                        (new(pos2, n2), new VertexColor1Texture1(new(v2.R / 255f, v2.G / 255f, v2.B / 255f, v2.A / 255f), new(v2.U, -v2.V)));
+                        (new(pos2, n2), new VertexColor1Texture1(new(v2.R / 255f, v2.G / 255f, v2.B / 255f, v2.A / 255f), new(v2.U, v2.V)));
                     glbPrim.AddTriangle(p2, p1, p0);
                 }
                 glbScene.AddNode(glbNode);
