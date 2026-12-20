@@ -18,7 +18,7 @@ namespace TPToolkitLib.Utils
             switch (dds.Format)
             {
                 case ImageFormat.Rgba32:
-                    rgba = FixBgraToRgba(dds.Data);
+                    rgba = FixBgraToRgba(dds);
                     break;
 
                 case ImageFormat.Rgb24:
@@ -30,9 +30,9 @@ namespace TPToolkitLib.Utils
                         for (int x = 0; x < dds.Width; x++, j += 4)
                         {
                             int i = row + x * 3;
-                            rgba[j + 2] = dds.Data[i + 2]; // B
+                            rgba[j + 0] = dds.Data[i + 2]; // R
                             rgba[j + 1] = dds.Data[i + 1]; // G
-                            rgba[j + 0] = dds.Data[i + 0]; // R
+                            rgba[j + 2] = dds.Data[i + 0]; // B
                             rgba[j + 3] = 255;             // A
                         }
                     }
@@ -76,9 +76,12 @@ namespace TPToolkitLib.Utils
                         for (int x = 0; x < dds.Width; x++, j += 4)
                         {
                             ushort pixel = BitConverter.ToUInt16(dds.Data, row + x * 2);
-                            rgba[j + 0] = (byte)((pixel >> 11) << 3);           // R (5 bits -> 8 bits)
-                            rgba[j + 1] = (byte)(((pixel >> 5) & 0x3F) << 2);   // G (6 bits -> 8 bits)
-                            rgba[j + 2] = (byte)((pixel & 0x1F) << 3);          // B (5 bits -> 8 bits)
+                            int red = (pixel >> 11) & 0x1F;
+                            int green = (pixel >> 5) & 0x3F;
+                            int blue = pixel & 0x1F;
+                            rgba[j + 0] = (byte)((red << 3) | (red >> 2));       // R (5 bits -> 8 bits)
+                            rgba[j + 1] = (byte)((green << 2) | (green >> 4));   // G (6 bits -> 8 bits)
+                            rgba[j + 2] = (byte)((blue << 3) | (blue >> 2));     // B (5 bits -> 8 bits)
                             rgba[j + 3] = 255;                                  // A
                         }
                     }
@@ -192,16 +195,23 @@ namespace TPToolkitLib.Utils
             return (byte)(value * 255 + 0.5f);
         }
 
-        private static byte[] FixBgraToRgba(byte[] data)
+        private static byte[] FixBgraToRgba(IImage dds)
         {
-            var result = new byte[data.Length];
+            var result = new byte[dds.Width * dds.Height * 4];
 
-            for (int i = 0; i < data.Length; i += 4)
+            for (int y = 0; y < dds.Height; y++)
             {
-                result[i + 0] = data[i + 2]; // R
-                result[i + 1] = data[i + 1]; // G
-                result[i + 2] = data[i + 0]; // B
-                result[i + 3] = data[i + 3]; // A
+                int sourceRow = y * dds.Stride;
+                int targetRow = y * dds.Width * 4;
+                for (int x = 0; x < dds.Width; x++)
+                {
+                    int sourcePixel = sourceRow + x * 4;
+                    int targetPixel = targetRow + x * 4;
+                    result[targetPixel + 0] = dds.Data[sourcePixel + 2]; // R
+                    result[targetPixel + 1] = dds.Data[sourcePixel + 1]; // G
+                    result[targetPixel + 2] = dds.Data[sourcePixel + 0]; // B
+                    result[targetPixel + 3] = dds.Data[sourcePixel + 3]; // A
+                }
             }
 
             return result;
